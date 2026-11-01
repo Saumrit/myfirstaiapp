@@ -2,6 +2,7 @@ package com.saumrit.myfirstaiapp.controller;
 
 import com.saumrit.myfirstaiapp.model.LeavePolicyDTO;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.http.ResponseEntity;
@@ -18,10 +19,10 @@ public class PromptTemplateWithAdvisorController {
     private final Resource leavePolicySupportTemplate;
 
 
-    public PromptTemplateWithAdvisorController(ChatClient.Builder builder
+    public PromptTemplateWithAdvisorController(@Qualifier("basicChatClientWithDefaultAdvisor") ChatClient chatClient
             , @Value("classpath:/templates/HrTemplateForLeavePolicyNoDynamicPlaceHolder.st") Resource leavePolicySupportTemplate) {
 
-        this.chatClient = builder.build();
+        this.chatClient = chatClient;
         this.leavePolicySupportTemplate = leavePolicySupportTemplate;
     }
 

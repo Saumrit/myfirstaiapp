@@ -8,6 +8,22 @@ spring:
     deepseek:
       api-key: ${MY_DEEPSEEK_KEY}
       base-url: https://api.deepseek.com  # not needed explicitely
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: never #for the very  time ,keep its value  "always", Once table created , make it never
+  datasource:
+    url: jdbc:mysql://localhost:3307/myapp_db
+    username: ${MY_DB_USERNAME}
+    password: ${MY_DB_PASSWORD}
+  jpa:
+    show-sql: true
+    hibernate:
+#      ddl-auto: update
+      format_sql: true
+      highlight_sql: true
+
 
 logging:
   level:
