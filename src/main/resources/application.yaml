@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: myfirstaiapp
+  ai:
+    model:
+      chat: deepseek  # will not work if i have multiple models
+      model: deepseek-flash # will not work if i have multiple models
+    deepseek:
+      api-key: ${MY_DEEPSEEK_KEY}
+      base-url: https://api.deepseek.com  # not needed explicitely
+
+logging:
+  level:
+    com.saumrit: DEBUG
+    org:
+      springframework:
+        ai:
+          chat:
+            client:
+              advisor: DEBUG
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  override-with-generic-response: false
