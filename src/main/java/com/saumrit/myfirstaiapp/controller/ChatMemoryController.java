@@ -31,7 +31,6 @@ public class ChatMemoryController {
     public String helpdeskChatWithPromptTemplate(@RequestParam String name, @RequestParam String message){
         return chatClient
                 .prompt()
-                .system(leavePolicySupportTemplate)
                 .user(promptUserSpec ->
                         promptUserSpec.text(leavePolicySupportTemplate)
                                 .param("name", name)

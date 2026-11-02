@@ -3,16 +3,32 @@ spring:
     name: myfirstaiapp
   ai:
     model:
-      chat: deepseek  # will not work if i have multiple models
-      model: deepseek-flash # will not work if i have multiple models
+      chat: deepseek
+    ollama:
+      base-url: http://localhost:11434
+      embedding:
+        model: nomic-embed-text
+#      chat: deepseek  # will not work if i have multiple models
+#      model: deepseek-flash # will not work if i have multiple models
     deepseek:
       api-key: ${MY_DEEPSEEK_KEY}
       base-url: https://api.deepseek.com  # not needed explicitely
+#      chat:
+#        option:
+#          model: deepseek-chat
     chat:
       memory:
         repository:
           jdbc:
             initialize-schema: never #for the very  time ,keep its value  "always", Once table created , make it never
+    vectorstore:
+      qdrant:
+        host: localhost
+        port: 6334
+        initialize-schema: true
+        collection-name: mydatabase
+
+
   datasource:
     url: jdbc:mysql://localhost:3307/myapp_db
     username: ${MY_DB_USERNAME}

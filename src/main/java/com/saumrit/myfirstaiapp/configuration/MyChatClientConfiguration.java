@@ -15,6 +15,7 @@ import org.springframework.ai.deepseek.api.DeepSeekApi;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.client.RestClient;
 
 import java.sql.PreparedStatement;
 import java.util.List;
@@ -60,5 +61,11 @@ public class MyChatClientConfiguration {
                         """)
                 .defaultUser("HI! Please introduce yourself and tell me how can you help me")
                 .build();
+    }
+
+    @Bean("myQdrantRestClient")
+    public RestClient restClientForQdrant(RestClient.Builder builder){
+        return builder.baseUrl("http://localhost:6333").build();
+
     }
 }
