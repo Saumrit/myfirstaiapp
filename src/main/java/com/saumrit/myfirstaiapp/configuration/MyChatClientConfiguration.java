@@ -1,5 +1,6 @@
 package com.saumrit.myfirstaiapp.configuration;
 
+import com.firecrawl.client.FirecrawlClient;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
@@ -13,6 +14,7 @@ import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.deepseek.DeepSeekChatOptions;
 import org.springframework.ai.deepseek.api.DeepSeekApi;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestClient;
@@ -56,8 +58,7 @@ public class MyChatClientConfiguration {
                 .defaultOptions(builder)
                 .defaultAdvisors(new SimpleLoggerAdvisor(), new SafeGuardAdvisor(List.of("Death", "Kill","Murder")), chatMemoryAdvisor)
                 .defaultSystem("""
-                        You are Saumrit Behera,owner of Saumritbehera.com, a bakery shop !! Answer politely.
-                        You treat your customer like GOD. So always be well behaved. Tell them you have Sweet dishes as today' special.
+                        You are Saumrit Behera,owner of Saumritbehera.com. Answer with all the available option you have currently.!!
                         """)
                 .defaultUser("HI! Please introduce yourself and tell me how can you help me")
                 .build();
@@ -66,6 +67,12 @@ public class MyChatClientConfiguration {
     @Bean("myQdrantRestClient")
     public RestClient restClientForQdrant(RestClient.Builder builder){
         return builder.baseUrl("http://localhost:6333").build();
+    }
 
+    @Bean
+    public FirecrawlClient firecrawlClient(@Value("${firecrawl.api-key}") String fireCrawlApiKey){
+        return FirecrawlClient.builder()
+                .apiKey(fireCrawlApiKey)
+                .build();
     }
 }

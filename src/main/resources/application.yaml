@@ -40,7 +40,8 @@ spring:
       format_sql: true
       highlight_sql: true
 
-
+firecrawl:
+  api-key: ${MY_FIRECRAWL_APP_KEY}
 logging:
   level:
     com.saumrit: DEBUG

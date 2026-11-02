@@ -48,6 +48,9 @@ dependencies {
 	// below is deprecated, use the other one
 //	implementation 'org.springframework.ai:spring-ai-advisors-vector-store'
 	implementation 'org.springframework.ai:spring-ai-vector-store-advisor'
+	implementation 'org.springframework.ai:spring-ai-rag'
+
+	implementation 'com.firecrawl:firecrawl-java:1.0.0'
 
 	implementation 'org.springframework.ai:spring-ai-tika-document-reader'
 
