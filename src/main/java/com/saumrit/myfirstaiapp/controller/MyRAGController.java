@@ -28,16 +28,20 @@ public class MyRAGController {
     private final Resource leavePolicySupportTemplate;
     private final RestClient qdrantClient;
     private final RandomDataLoader randomDataLoader;
+    private final Resource completeHrPolicyLaLaCompany;
 
     public MyRAGController(@Qualifier("chatClientWithMemory") ChatClient chatClient,
                            @Qualifier("myQdrantRestClient") RestClient qdrantClient,
                            VectorStore vectorStore,
-                           @Value("classpath:/templates/HrTemplateLaLaComanyPolicy.st") Resource leavePolicySupportTemplate, RandomDataLoader randomDataLoader) {
+                           @Value("classpath:/templates/HrTemplateLaLaComanyPolicy.st") Resource leavePolicySupportTemplate,
+                           RandomDataLoader randomDataLoader,
+                           @Value("classpath:/static/LaLa_Company_HR_Policy.pdf") Resource completeHrPolicyLaLaCompany) {
         this.chatClient = chatClient;
         this.vectorStore = vectorStore;
         this.leavePolicySupportTemplate = leavePolicySupportTemplate;
         this.qdrantClient= qdrantClient;
         this.randomDataLoader = randomDataLoader;
+        this.completeHrPolicyLaLaCompany= completeHrPolicyLaLaCompany;
     }
 
     @GetMapping("/leavePolicy/chat")
@@ -74,5 +78,30 @@ public class MyRAGController {
     public ResponseEntity<Void> loadRandomData() {
         randomDataLoader.loadSentenceIntoVectorStore();
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/vector-store/load/apache-tikka")
+    public ResponseEntity<Void> loadApacheTikkaDocuments() {
+        randomDataLoader.loadDocumentsV2(completeHrPolicyLaLaCompany);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/leavePolicy/apache-tikka")
+    public String helpdeskChatWithApacheTikka(@RequestParam String name, @RequestParam String message){
+
+        SearchRequest request=  SearchRequest.builder().query(message).topK(6).similarityThreshold(0.5).build();
+        String resultsFromVectorDB= vectorStore.similaritySearch(request)
+                .stream().map(Document::getText)
+                .collect(Collectors.joining(System.lineSeparator()));
+        return  chatClient
+                .prompt()
+                .system(promptUserSpec ->
+                        promptUserSpec.text(leavePolicySupportTemplate)
+                                .param("DOCUMENT",resultsFromVectorDB)
+                                .param("name", name))
+                .advisors(memoryAdvisorSpec ->
+                        memoryAdvisorSpec.param(ChatMemory.CONVERSATION_ID, name))
+                .user(message)
+                .call().content();
     }
 }

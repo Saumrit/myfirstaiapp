@@ -2,7 +2,11 @@ package com.saumrit.myfirstaiapp.rag;
 
 import jakarta.annotation.PostConstruct;
 import org.springframework.ai.document.Document;
+import org.springframework.ai.reader.tika.TikaDocumentReader;
+import org.springframework.ai.transformer.splitter.TextSplitter;
+import org.springframework.ai.transformer.splitter.TokenTextSplitter;
 import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -12,11 +16,12 @@ public class RandomDataLoader {
 
     public final VectorStore vectorStore;
 
+
     public RandomDataLoader(VectorStore vectorStore) {
         this.vectorStore = vectorStore;
     }
 
-    @PostConstruct
+    //@PostConstruct  //this is commented as i am loading documents using the restClient for Qdrant VectorDatastore.
     public void  loadSentenceIntoVectorStore(){
         List<String> sentences = List.of(
                 "The standard workweek consists of 40 hours scheduled from Monday through Friday.",
@@ -47,7 +52,16 @@ public class RandomDataLoader {
 
         List<Document> documents= sentences.stream().map(Document::new).toList();
         vectorStore.add(documents);
+    }
 
+    public void loadDocumentsV2(Resource resource){
+        TikaDocumentReader tikaDocumentReader= new TikaDocumentReader(resource);
+        List<Document> documents= tikaDocumentReader.get();
+
+        TextSplitter textSplitter=
+        TokenTextSplitter.builder().withChunkSize(50).withMaxNumChunks(300).build();
+
+        vectorStore.add(textSplitter.split(documents));
 
     }
 }
