@@ -4,6 +4,7 @@ import com.firecrawl.client.FirecrawlClient;
 import com.saumrit.myfirstaiapp.rag.RandomDataLoader;
 
 import com.saumrit.myfirstaiapp.rag.WebSearchDocumentRetriever;
+import org.springframework.ai.chat.cache.semantic.SemanticCacheAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.api.Advisor;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
@@ -44,6 +45,7 @@ public class MyRAGController {
     private final Resource completeHrPolicyLaLaCompanyForRAGAdvisor;
     private final Resource completeHrPolicyLaLaCompanyForQuestionAnswerAdvisor;
     private final FirecrawlClient firecrawlClient;
+    private final SemanticCacheAdvisor semanticCacheAdvisor;
 
 
     public MyRAGController(@Qualifier("chatClientWithMemory") ChatClient chatClient,
@@ -54,7 +56,7 @@ public class MyRAGController {
                            @Value("classpath:/static/LaLa_Company_HR_Policy.pdf") Resource completeHrPolicyLaLaCompany,
                            @Value("classpath:/templates/HrTemplateLaLaComanyPolicyNoDynamicPlaceHolder.st") Resource completeHrPolicyLaLaCompanyForRAGAdvisor,
                            @Value("classpath:/templates/HRTemplateForQuestionAnswer.st") Resource completeHrPolicyLaLaCompanyForQuestionAnswerAdvisor,
-                           FirecrawlClient firecrawlClient) {
+                           FirecrawlClient firecrawlClient, SemanticCacheAdvisor semanticCacheAdvisor) {
         this.chatClient = chatClient;
         this.vectorStore = vectorStore;
         this.leavePolicySupportTemplate = leavePolicySupportTemplate;
@@ -64,6 +66,7 @@ public class MyRAGController {
         this.completeHrPolicyLaLaCompanyForRAGAdvisor = completeHrPolicyLaLaCompanyForRAGAdvisor;
         this.completeHrPolicyLaLaCompanyForQuestionAnswerAdvisor = completeHrPolicyLaLaCompanyForQuestionAnswerAdvisor;
         this.firecrawlClient = firecrawlClient;
+        this.semanticCacheAdvisor = semanticCacheAdvisor;
     }
 
     @GetMapping("/leave-policy/chat")
@@ -187,6 +190,7 @@ public class MyRAGController {
                 .build();
         return  chatClient
                 .prompt()
+                .advisors(semanticCacheAdvisor)
                 .advisors(webRetrievalAdvisor)
                 .advisors(memoryAdvisorSpec ->
                         memoryAdvisorSpec.param(ChatMemory.CONVERSATION_ID, name))

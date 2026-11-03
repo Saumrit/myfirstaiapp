@@ -64,15 +64,4 @@ public class MyChatClientConfiguration {
                 .build();
     }
 
-    @Bean("myQdrantRestClient")
-    public RestClient restClientForQdrant(RestClient.Builder builder){
-        return builder.baseUrl("http://localhost:6333").build();
-    }
-
-    @Bean
-    public FirecrawlClient firecrawlClient(@Value("${firecrawl.api-key}") String fireCrawlApiKey){
-        return FirecrawlClient.builder()
-                .apiKey(fireCrawlApiKey)
-                .build();
-    }
 }
