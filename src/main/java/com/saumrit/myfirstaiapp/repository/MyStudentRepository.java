@@ -22,6 +22,8 @@ public interface MyStudentRepository extends JpaRepository<Student, String>, MyC
 
     @Query("select s from Student s where s.name = :theName or s.rollId= :theRollId " )
     public List<Student> findByNameOrRollId(@Param("theName") String theName,@Param("theRollId") String theRollId);
+    @Query("select s from Student s where s.name = :theName and s.rollId= :theRollId " )
+    public List<Student> findByNameAndRollId(@Param("theName") String theName,@Param("theRollId") String theRollId);
 
     @Modifying(clearAutomatically = true, flushAutomatically = true)
     @Query("update Student s set s.bioData.nriStatus= ?2 where s.rollId = ?1")

@@ -28,13 +28,15 @@ public class MyHelpDeskTools {
     @Tool(name = "my_helpdesk_tool"
     ,description = "Create a Helpdesk ticket and persist in the DB using students's detail")
     public HelpDeskTicket  getStudentTool(@ToolParam(description = "Value represent the Student's name", required = false) String name,
-                                          @ToolParam(description = "Value represent the Student's RollId", required = false)String  rollId){
+                                          @ToolParam(description = "Value represent the Student's RollId", required = false)String  rollId,
+                                            @ToolParam(description = "Value represent the Ticket description or reason", required = true)String  reason){
         LOGGER.info("Creating the HelpDeskticket for the student with name OR RollId");
         if(ObjectUtils.isEmpty(name) && ObjectUtils.isEmpty(rollId))
             throw new RuntimeException("No ticket could be created as name and roll is bank for the student");
         HelpDeskTicket helpDeskTicket= new HelpDeskTicket();
         helpDeskTicket.setName(name);
         helpDeskTicket.setRollId(rollId);
+        helpDeskTicket.setReason(reason);
         return myHelpDeskTicketRepository.save(helpDeskTicket);
 
     }

@@ -7,7 +7,7 @@ import jakarta.persistence.Id;
 
 import java.time.LocalDateTime;
 
-@Entity(name = "helpDeskTicket")
+@Entity
 public class HelpDeskTicket {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -15,6 +15,7 @@ public class HelpDeskTicket {
     private String name;
     private String rollId;
     private LocalDateTime localDateTime;
+    private String reason;
 
     public Long getId() {
         return id;
@@ -48,4 +49,11 @@ public class HelpDeskTicket {
         this.localDateTime = localDateTime;
     }
 
+    public String getReason() {
+        return reason;
+    }
+
+    public void setReason(String reason) {
+        this.reason = reason;
+    }
 }

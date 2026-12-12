@@ -22,11 +22,21 @@ public class MyStudentTools {
     }
 
     @Tool(name = "getStudentDetailByNameOrRoll"
-    ,description = "Get the student details from the database using the name and rollId")
+    ,description = "Get the student details from the database using the name or rollId, either of these one. This is for Admin users only ")
     public List<Student>  getStudentTool(@ToolParam(description = "Value represent the Student's name", required = false) String name,
                                          @ToolParam(description = "Value represent the Student's RollId", required = false)String  rollId){
-        LOGGER.info("Fetching Student detail using name OR RollId");
+        LOGGER.info("Fetching Student detail using name OR RollId, called by ");
         return myStudentRepository.findByNameOrRollId(name,rollId);
+    }
+
+    @Tool(name = "getStudentDetailByNameAndRoll"
+            ,description = "Get the student details from the database using the name and rollId both. This is used by Student users only")
+    public List<Student>  getStudentByNameAndRollTool(@ToolParam(description = "Value represent the Student's name", required = false) String name,
+                                         @ToolParam(description = "Value represent the Student's RollId", required = false)String  rollId){
+        LOGGER.info("Fetching Student detail using name And RollId, called by Student");
+        return myStudentRepository.findByNameAndRollId(name,rollId);
 
     }
+
+
 }

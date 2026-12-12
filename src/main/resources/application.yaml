@@ -41,7 +41,13 @@ spring:
   jpa:
     show-sql: true
     hibernate:
-      ddl-auto: update
+      ddl-auto: update #below are the other available values
+#      none — do nothing
+#      validate — verify schema matches entities
+#      update — modify schema to match entities (common in dev)
+#      create — create schema from scratch, dropping old data first if needed
+#      create-drop — create on startup, drop on shutdown
+#      drop — drop schema at startup (less common)
       format_sql: true
       highlight_sql: true
 
